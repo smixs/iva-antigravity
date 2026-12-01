@@ -1,0 +1,14 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "antigravity",
+  "version": "0.1.0",
+  "description": "Connect Iva to Gemini models via the official Google Antigravity ACP server (agy acp).",
+  "author": {
+    "name": "Sergey Shima",
+    "url": "https://github.com/smixs"
+  },
+  "homepage": "https://github.com/smixs/iva-antigravity",
+  "repository": "https://github.com/smixs/iva-antigravity",
+  "license": "MIT",
+  "keywords": ["antigravity", "gemini", "acp", "google", "mcp", "iva-plugin"]
+}

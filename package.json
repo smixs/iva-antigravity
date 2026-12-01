@@ -1,0 +1,15 @@
+{
+  "name": "iva-antigravity",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Iva plugin connecting Gemini models through the official Google Antigravity ACP server (agy acp).",
+  "license": "MIT",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.ts",
+    "test:live": "IVA_ANTIGRAVITY_LIVE=1 node --test test/live.test.ts"
+  }
+}
