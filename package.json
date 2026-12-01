@@ -1,6 +1,6 @@
 {
   "name": "iva-antigravity",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "description": "Iva plugin connecting Gemini models through the official Google Antigravity ACP server (agy acp).",

@@ -16,8 +16,8 @@ Russian: [README.ru.md](./README.ru.md).
 
 - One `stdio` MCP server (`node server.ts`) managed by Iva's MCP proxy (`iva-mcp-*-antigravity-acp.service`).
 - On each tool call, `server.ts` spawns the official `agy acp` CLI as a child process with an allowlisted environment (`PATH`, `HOME`, locale/proxy vars, and optional Gemini/GCP vars from `data/custom/plugins/antigravity.env`) and cleans up the entire process group when the call finishes.
-- **Permissions by default (`AGY_PERMISSIONS=autonomous`):** `agy acp` is launched with `--dangerously-skip-permissions` so Antigravity can autonomously edit files and run commands in the selected working directory (`cwd` / `AGY_WORKDIR`). To restrict it, set `AGY_PERMISSIONS=sandbox` (passes `--sandbox` and declines unapproved permission requests) or `AGY_PERMISSIONS=default` (no skip flag; declines interactive permission prompts) in `data/custom/plugins/antigravity.env`.
-- No code runs inside Iva's own agent process (no `sh.iva/` extension).
+- **Permissions by default (`AGY_PERMISSIONS=autonomous`):** `agy acp` is launched with `--dangerously-skip-permissions` so Antigravity can autonomously edit files and run commands in the selected working directory (`cwd` / `AGY_WORKDIR`). To restrict it, set `AGY_PERMISSIONS=sandbox` (passes `--sandbox` and declines unapproved permission requests) or `AGY_PERMISSIONS=default` (no skip flag; declines interactive permission prompts) in `data/custom/plugins/antigravity.env` or in `/menu → 🧩 Plugins → Antigravity`.
+- **Declarative `/menu` screen (`sh.iva/menu.json`):** exposes status check, live Gemini model picker, thinking level, permissions, workspace folder, optional API key, and one-tap Google sign-in (`node lib/menu-helper.ts status|models|login`) directly inside Iva's `/menu → 🧩 Plugins → Antigravity` (runs only when trusted, in the same narrow MCP environment). No code runs inside Iva's own agent process (no `sh.iva/package.json` extension).
 
 ## Requirements
 
@@ -32,15 +32,18 @@ Russian: [README.ru.md](./README.ru.md).
 
 ## Install
 
-From the default Iva Marketplace (once listed):
+In Telegram (Iva with `/menu → 🧩 Plugins`):
+
+1. Open `/menu → 🧩 Plugins → ➕ Install from Marketplace → Antigravity → ⬇️ Install and trust`.
+2. Open the Antigravity card in `/menu → 🧩 Plugins → Antigravity` and tap **🔑 Sign in to Google**.
+3. Open the Google link in your browser, approve sign-in, and paste the code (or final URL) back to chat. Your message is deleted right away.
+4. Pick your default Gemini model, thinking level, and permissions right from the card.
+
+Or from the terminal:
 
 ```bash
 iva plugin add antigravity --trust
-```
-
-Or directly from GitHub:
-
-```bash
+# or directly from GitHub:
 iva plugin add smixs/iva-antigravity --trust
 ```
 

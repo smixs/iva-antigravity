@@ -1,0 +1,105 @@
+{
+  "$schema": "https://iva-agent.com/schemas/1.0.0/menu.schema.json",
+  "title": { "en": "Antigravity", "ru": "Antigravity" },
+  "summary": {
+    "en": "Gemini models via the official Google Antigravity ACP server (agy acp).",
+    "ru": "Модели Gemini через официальный сервер Google Antigravity ACP (agy acp)."
+  },
+  "status": {
+    "command": "node",
+    "args": ["lib/menu-helper.ts", "status"],
+    "timeoutMs": 20000
+  },
+  "fields": [
+    {
+      "id": "model",
+      "label": { "en": "Gemini model", "ru": "Модель Gemini" },
+      "target": "env",
+      "key": "AGY_DEFAULT_MODEL",
+      "type": "select",
+      "allowEmpty": true,
+      "emptyLabel": { "en": "Server default", "ru": "По умолчанию с сервера" },
+      "optionsCommand": {
+        "command": "node",
+        "args": ["lib/menu-helper.ts", "models"],
+        "timeoutMs": 20000
+      }
+    },
+    {
+      "id": "thinking",
+      "label": { "en": "Thinking level", "ru": "Уровень размышлений" },
+      "target": "env",
+      "key": "AGY_THINKING_LEVEL",
+      "type": "select",
+      "allowEmpty": true,
+      "emptyLabel": { "en": "Default", "ru": "По умолчанию" },
+      "options": [
+        { "value": "low", "label": "Low" },
+        { "value": "medium", "label": "Medium" },
+        { "value": "high", "label": "High" },
+        { "value": "xhigh", "label": "Extra" }
+      ]
+    },
+    {
+      "id": "permissions",
+      "label": { "en": "Permissions", "ru": "Права доступа" },
+      "target": "env",
+      "key": "AGY_PERMISSIONS",
+      "type": "select",
+      "options": [
+        {
+          "value": "autonomous",
+          "label": {
+            "en": "Autonomous (edits + commands)",
+            "ru": "Автономный (правки + команды)"
+          }
+        },
+        {
+          "value": "sandbox",
+          "label": { "en": "Sandbox (--sandbox)", "ru": "Песочница (--sandbox)" }
+        },
+        {
+          "value": "default",
+          "label": {
+            "en": "Deny prompts (read-only)",
+            "ru": "Без автоподтверждения"
+          }
+        }
+      ]
+    },
+    {
+      "id": "workdir",
+      "label": { "en": "Workspace folder", "ru": "Рабочая папка" },
+      "target": "env",
+      "key": "AGY_WORKDIR",
+      "type": "text",
+      "allowEmpty": true,
+      "placeholder": "/path/to/workspace"
+    },
+    {
+      "id": "api_key",
+      "label": {
+        "en": "Gemini API key (optional)",
+        "ru": "Ключ Gemini API (необязательно)"
+      },
+      "target": "env",
+      "key": "GEMINI_API_KEY",
+      "type": "secret",
+      "allowEmpty": true
+    }
+  ],
+  "actions": [
+    {
+      "id": "login",
+      "label": { "en": "🔑 Sign in to Google", "ru": "🔑 Войти в Google" },
+      "kind": "auth-code",
+      "command": "node",
+      "args": ["lib/menu-helper.ts", "login"],
+      "style": "success",
+      "prompt": {
+        "en": "Open the link above in your browser, approve sign-in, then paste the authorization code (or final URL) here. Your message will be deleted immediately.",
+        "ru": "Открой ссылку выше в браузере, подтверди вход и пришли сюда код (или итоговый URL). Сообщение сразу удалю."
+      }
+    }
+  ]
+}

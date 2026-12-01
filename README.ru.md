@@ -16,13 +16,22 @@ English: [README.md](./README.md).
 
 - Один `stdio` MCP-сервер (`node server.ts`) под управлением MCP proxy Ивы (`iva-mcp-*-antigravity-acp.service`).
 - На каждый вызов инструмента `server.ts` запускает официальный `agy acp` с ограниченным белым списком переменных окружения и аккуратно завершает всю группу процессов после окончания хода.
-- **Права по умолчанию (`AGY_PERMISSIONS=autonomous`):** `agy acp` запускается с `--dangerously-skip-permissions`, чтобы Antigravity мог сам править файлы и выполнять команды в выбранной папке (`cwd` / `AGY_WORKDIR`). Чтобы ограничить права, задайте `AGY_PERMISSIONS=sandbox` (песочница `--sandbox`, отказ на интерактивные запросы) или `AGY_PERMISSIONS=default` в `data/custom/plugins/antigravity.env`.
-- Внутрь процесса самой Ивы код не встраивается (без `sh.iva/`).
+- **Права по умолчанию (`AGY_PERMISSIONS=autonomous`):** `agy acp` запускается с `--dangerously-skip-permissions`, чтобы Antigravity мог сам править файлы и выполнять команды в выбранной папке (`cwd` / `AGY_WORKDIR`). Чтобы ограничить права, задайте `AGY_PERMISSIONS=sandbox` (песочница `--sandbox`, отказ на интерактивные запросы) или `AGY_PERMISSIONS=default` в `/menu → 🧩 Плагины → Antigravity` или в `data/custom/plugins/antigravity.env`.
+- **Экран в `/menu` (`sh.iva/menu.json`):** добавляет карточку Antigravity в `/menu → 🧩 Плагины` — проверка статуса, вход в Google одной кнопкой (присылает ссылку, принимает код в личном чате и сразу удаляет сообщение), живой выбор модели Gemini, уровня размышлений, прав доступа и рабочей папки (`node lib/menu-helper.ts status|models|login`, запускается только после доверия и в том же узком окружении без токенов Ивы). Внутрь процесса самой Ивы код не встраивается (без `sh.iva/package.json`).
 
 ## Установка
 
+### Через Telegram (`/menu → 🧩 Плагины`)
+
+1. Установите официальный [Antigravity CLI (`agy`)](https://antigravity.google/download) на сервер с Ивой (`agy acp --help`).
+2. В Telegram откройте `/menu → 🧩 Плагины → ➕ Установить из списка → Antigravity → ⬇️ Установить и доверять`.
+3. В карточке Antigravity нажмите **🔑 Войти в Google**, перейдите по ссылке в браузере, подтвердите вход и пришлите код (или итоговый URL) обратно в чат — Ива сразу удалит сообщение с кодом.
+4. Там же выберите модель Gemini, уровень размышлений и права доступа.
+
+### Через терминал
+
 1. Установите официальный [Antigravity CLI (`agy`)](https://antigravity.google/download) на ту же машину, где работает Ива, и проверьте `agy acp --help`.
-2. Выполните вход один раз (работает по SSH без браузера):
+2. Выполните вход один раз (работает по SSH без браузера) — или войдите позже через `/menu → 🧩 Плагины → Antigravity`:
    ```bash
    agy acp --login
    ```
